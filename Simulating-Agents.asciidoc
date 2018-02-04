@@ -147,14 +147,34 @@ to http://snmplabs.com/snmpsim/simulating-agents.html#invocation-options[start
 ----
 # Netdisco backend deployment.yml
 snmp_remoteport:
-  1161: '127.0.0.0/24'
+  1161: '127.0.0.0/8'
 ----
 
-Finally, sometimes Netdisco or net-snmp will choke on data coming from the
-simulator. One example where I have seen this is on the ENTITY_MIB data from a
-Brocade router. As I didn't need this for my development, I have two
-workaround options: either run only the Netdisco worker stage I require, or
-disable the problematic worker stage (entities, in this case).
+Also configure your `device_auth` setting to use each IP with a different
+community:
+
+[source,shell,indent=0]
+----
+# Netdisco backend deployment.yml
+device_auth:
+  - tag: device1
+    only: 127.0.0.1
+    community: device1
+  - tag: device2
+    only: 127.0.0.2
+    community: device2
+----
+
+== Skipping problematic data
+
+Sometimes Netdisco or net-snmp will choke on data coming from the simulator.
+
+One example where I have seen this is on the ENTITY-MIB data from a Brocade
+router. As I didn't need this for my development, I have two workaround
+options: either run only the Netdisco worker stage I require, or disable the
+problematic worker stage (entities, in this case).
+
+Let's look at each in turn:
 
 === Run a single worker stage
 
@@ -171,8 +191,9 @@ the distribution files].
 
 === Disable a single worker stage
 
-You can create a worker plugin to override one stage of a Netdisco action. In
-this example I will override the `discover::entities` stage.
+You can create a worker plugin to override one stage of a Netdisco action, and
+even target it at only a specific device. In this example I will override the
+`discover::entities` stage for device `127.0.0.2`.
 
 First enable local plugins in Netdisco, and enable your new plugin:
 
@@ -204,7 +225,7 @@ use aliased 'App::Netdisco::Worker::Status';
 
 register_worker({
   phase => 'main', driver => 'snmp',
-  priority => 110, only => ['127.0.1.1'],
+  priority => 110, only => ['127.0.0.2'],
 }, sub {
   my ($job, $workerconf) = @_;
   return Status->done(
@@ -215,8 +236,8 @@ true;
 ----
 
 Now, when you run Netdisco discover, the entities stage will be skipped for
-device `127.0.1.1`. Note the configuration in the plugin which can be used to
-target specific devices (or anything that can go in an
+device `127.0.0.2`. Configuration in the plugin is used to target specific
+devices (using an
 https://github.com/netdisco/netdisco/wiki/Configuration#access-control-lists[access
 control list]). See
 https://github.com/netdisco/netdisco/wiki/Backend-Plugins[the backend worker
