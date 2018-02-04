@@ -1,1 +1,224 @@
-Often we need to develop features without direct access to the necessary devices. This page documents a method for simulating an SNMP agent from an alien device on your own computer.
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+:numbered:
+
+== Introduction
+
+Sometimes we need to develop features without direct access to the relevant
+hardware. This page documents a method for simulating an SNMP agent from an
+alien device on your own computer.
+
+== Get an snmpwalk
+
+We need to have an snmpwalk from the alien device. Obviously it may contain
+sensitive information so be sure to alert the user that they are sharing this
+and you should take care of the files.
+
+The following command will deliver a file (probably a few megabytes in size):
+
+[source,shell,indent=0]
+----
+snmpwalk -v 2c -c {community} -ObentU {device} .1 > snmpwalk.out
+----
+
+== Install snmpsim
+
+While you are waiting for the user to respond with their snmpwalk output,
+install the https://github.com/etingof/snmpsim[SNMP Simulator]. This is a
+pure-Python, open source and free agent simulator.
+
+The easiest installation is to use `pip` to download from PyPI. On my MacOS
+system, I needed to install `pip` and `virtualenv` first:
+
+
+[source,shell,indent=0]
+----
+sudo easy_install pip
+sudo pip install virtualenv
+----
+
+Then create a `virtualenv` (which is Python's equivalent of Perl's
+`local::lib`) and install snmpsim into it:
+
+[source,shell,indent=0]
+----
+mkdir python-env && cd python-env
+virtualenv snmpsim
+source snmpsim/bin/activate
+pip install snmpsim
+----
+
+The most useful commands in this bundle are `datafile.py` which we will use to
+import the snmpwalk, and `snmpsimd.py` which runs the agent simulator.
+
+Should you exit the shell and need to re-enter the virtualenv, simply run the
+`source` command as shown above.
+
+== Fix up the snmpwalk
+
+Let's assume your INBOX has now received a fresh snmpwalk.
+
+For some reason, snmpwalk is a bit inconsistent in how it renders STRING
+values and also very long data values. We need all STRINGS to be on one line
+and enclosed in double-quotes.
+
+The following command will stitch together multi-line STRINGs:
+
+[source,shell,indent=0]
+----
+perl -0777 -pe 's/\n(?!\.1\.)//g' {filename}
+----
+
+The following command will fix unquoted STRINGs:
+
+[source,shell,indent=0]
+----
+perl -pe 's/= STRING: (?!")(.*)/= STRING: "\1"/g' {filename}
+----
+
+== Import the snmpwalk to snmpsim
+
+The snmpsim tool stores agent data in files with an `.snmprec` extension. The
+filename prefix (without extension) becomes the SNMP v2 community, so that you
+can serve multiple agents from one IP. Later I will show how to work around
+this for Netdisco, which needs one IP per device.
+
+[source,shell,indent=0]
+----
+mkdir snmpsimdata && cd snmpsimdata
+datafile.py --source-record-type=snmpwalk --input-file={/absolute/path/to/snmpwalk} > {devicename}.snmprec
+----
+
+Remember that `{devicename}` will become the SNMP v2 community for this agent.
+Also you must use an absolute path when specifying the input file to
+`datafile.py`.
+
+== Start the simulator
+
+We'll run `snmpsimd.py` listening on localhost on an unprivileged port. It
+will import all `.snmprec` files found in the `snmpsimdata` directory, as well
+as some sample `.snmprec` files it ships with. The first time `snmpsimd.py`
+starts, there is a pause while it generates some lookup tables.
+
+[source,shell,indent=0]
+----
+snmpsimd.py --agent-udpv4-endpoint=127.0.0.1:1161 --v2c-arch --data-dir={/absolute/path/to/snmpsimdata}
+----
+
+You can test this with:
+
+[source,shell,indent=0]
+----
+snmpstatus -v 2c -c {devicename} 127.0.0.1:1161
+----
+
+Isn't that great? 😊
+
+== Supporting Netdisco
+
+Most of the time one simulated agent is sufficient. Occasionally you may wish
+to simulate two or more devices. Netdisco needs them to be on differen IPs.
+
+We can simply add more `--agent-udpv4-endpoint` parameters to `snmpsimd.py` to
+listen on multiple IPs, and Netdisco will then treat them as different
+devices.
+
+To add additional persistent loopback addresses on OS X requires a startup
+script, as shown in
+https://blog.felipe-alfaro.com/2017/03/22/persistent-loopback-interfaces-in-mac-os-x/[this
+blog post].
+
+Netdisco will also need telling to use the UDP port 1161 (or you can read how
+to http://snmplabs.com/snmpsim/simulating-agents.html#invocation-options[start
+`snmpsimd.py` on port 161]). This simple configuration will work:
+
+[source,shell,indent=0]
+----
+# Netdisco backend deployment.yml
+snmp_remoteport:
+  1161: '127.0.0.0/24'
+----
+
+Finally, sometimes Netdisco or net-snmp will choke on data coming from the
+simulator. One example where I have seen this is on the ENTITY_MIB data from a
+Brocade router. As I didn't need this for my development, I have two
+workaround options: either run only the Netdisco worker stage I require, or
+disable the problematic worker stage (entities, in this case).
+
+=== Run a single worker stage
+
+This will run only the Neighbor stage of discovery:
+
+[source,shell,indent=0]
+----
+~netdisco/bin/netdisco-do discover::neighbors -d 192.0.2.1 -DI
+----
+
+You can see all the stages available by
+https://github.com/netdisco/netdisco/tree/master/lib/App/Netdisco/Worker/Plugin[browsing
+the distribution files].
+
+=== Disable a single worker stage
+
+You can create a worker plugin to override one stage of a Netdisco action. In
+this example I will override the `discover::entities` stage.
+
+First enable local plugins in Netdisco, and enable your new plugin:
+
+[source,shell,indent=0]
+----
+# Netdisco backend deployment.yml
+site_local_files: true
+extra_worker_plugins:
+  - X::Discover::Entities
+----
+
+Then create the plugin directory (replacing `NETDISCO_HOME` with Netdisco's
+home directory):
+
+[source,shell,indent=0]
+----
+mkdir -p ${NETDISCO_HOME}/nd-site-local/lib/App/NetdiscoX/Worker/Plugin/Discover
+----
+
+And copy this content to `Entities.pm` in that directory:
+
+[source,perl,indent=0]
+----
+package App::NetdiscoX::Worker::Plugin::Discover::Entities;
+
+use Dancer ':syntax';
+use App::Netdisco::Worker::Plugin;
+use aliased 'App::Netdisco::Worker::Status';
+
+register_worker({
+  phase => 'main', driver => 'snmp',
+  priority => 110, only => ['127.0.1.1'],
+}, sub {
+  my ($job, $workerconf) = @_;
+  return Status->done(
+    sprintf ' [%s] modules - skipped for this device', $job->device->ip);
+});
+
+true;
+----
+
+Now, when you run Netdisco discover, the entities stage will be skipped for
+device `127.0.1.1`. Note the configuration in the plugin which can be used to
+target specific devices (or anything that can go in an
+https://github.com/netdisco/netdisco/wiki/Configuration#access-control-lists[access
+control list]). See
+https://github.com/netdisco/netdisco/wiki/Backend-Plugins[the backend worker
+documentation] to learn more.
+
