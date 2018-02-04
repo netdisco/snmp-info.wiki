@@ -128,7 +128,7 @@ Isn't that great? 😊
 == Supporting Netdisco
 
 Most of the time one simulated agent is sufficient. Occasionally you may wish
-to simulate two or more devices. Netdisco needs them to be on differen IPs.
+to simulate two or more devices. Netdisco needs them to be on different IPs.
 
 We can simply add more `--agent-udpv4-endpoint` parameters to `snmpsimd.py` to
 listen on multiple IPs, and Netdisco will then treat them as different
