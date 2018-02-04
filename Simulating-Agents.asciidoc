@@ -1,0 +1,1 @@
+Often we need to develop features without direct access to the necessary devices. This page documents a method for simulating an SNMP agent from an alien device on your own computer.
