@@ -73,14 +73,14 @@ For some reason, snmpwalk is a bit inconsistent in how it renders STRING
 values and also very long data values. We need all STRINGS to be on one line
 and enclosed in double-quotes.
 
-The following command will stitch together multi-line STRINGs:
+The following command will stitch together multi-line STRINGs (run this first):
 
 [source,shell,indent=0]
 ----
 perl -0777 -pe 's/\n(?!\.1\.)//g' {filename}
 ----
 
-The following command will fix unquoted STRINGs:
+The following command will fix unquoted STRINGs (run this second):
 
 [source,shell,indent=0]
 ----
