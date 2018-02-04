@@ -224,12 +224,12 @@ use App::Netdisco::Worker::Plugin;
 use aliased 'App::Netdisco::Worker::Status';
 
 register_worker({
-  phase => 'main', driver => 'snmp',
-  priority => 110, only => ['127.0.0.2'],
-}, sub {
-  my ($job, $workerconf) = @_;
-  return Status->done(
-    sprintf ' [%s] modules - skipped for this device', $job->device->ip);
+    phase => 'main', driver => 'snmp',
+    priority => 110, only => ['127.0.0.2'],
+  }, sub {
+    my ($job, $workerconf) = @_;
+    return Status->done(
+      sprintf ' [%s] modules - skipped for this device', $job->device->ip);
 });
 
 true;
