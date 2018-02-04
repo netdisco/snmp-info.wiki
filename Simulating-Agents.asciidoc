@@ -134,7 +134,7 @@ We can simply add more `--agent-udpv4-endpoint` parameters to `snmpsimd.py` to
 listen on multiple IPs, and Netdisco will then treat them as different
 devices.
 
-To add additional persistent loopback addresses on OS X requires a startup
+To add additional persistent loopback addresses on MacOS requires a startup
 script, as shown in
 https://blog.felipe-alfaro.com/2017/03/22/persistent-loopback-interfaces-in-mac-os-x/[this
 blog post].
