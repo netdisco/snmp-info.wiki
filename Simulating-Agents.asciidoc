@@ -35,7 +35,7 @@ snmpwalk -v 2c -c {community} -ObentU {device} .1 > snmpwalk.out
 == Install snmpsim
 
 While you are waiting for the user to respond with their snmpwalk output,
-install the https://github.com/etingof/snmpsim[SNMP Simulator]. This is a
+install the http://snmplabs.com/snmpsim/contents.html[SNMP Simulator]. This is a
 pure-Python, open source and free agent simulator.
 
 The easiest installation is to use `pip` to download from PyPI. On my MacOS
