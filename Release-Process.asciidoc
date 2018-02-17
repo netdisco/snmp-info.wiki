@@ -42,7 +42,7 @@ perl Build.PL
 rm MANIFEST && ./Build manifest
 ./Build distmeta
 git commit -a -m 'release 3.xx'
-git tag -a -m 'version 3.xx'
+git tag -a -m 'version 3.xx' 3.xx
 ----
 
 == Release
