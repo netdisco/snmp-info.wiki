@@ -1,0 +1,69 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
+:toc: macro
+:toc-title:
+:toclevels: 3
+
+toc::[]
+:numbered:
+
+== Introduction
+
+The release process for SNMP::Info involves tagging and building the distribution, then pushing to CPAN.
+Note that any time you push code to the repo master branch, https://travis-ci.org/netdisco/snmp-info[Travis CI] will automatically build and test SNMP::Info and report to IRC if there is a problem.
+
+== Test
+
+Check that the thing compiles and there are no ugly errors. These steps are also run by Travis CI on any push to the master branch:
+
+[source,indent=0,bash]
+----
+perl Build.PL
+PERL_MM_USE_DEFAULT=1 ./Build installdeps --cpan_client 'cpanm --quiet --notest'
+./Build test --test_files t/ --test_files xt/
+----
+
+== Tag Release
+
+First we bump the release version and tag the master branch with that version:
+
+[source,indent=0,bash]
+----
+cd contrib/utils/
+./push_ver 3.xx
+cd ../../
+perl Build.PL
+rm MANIFEST && ./Build manifest
+./Build distmeta
+git commit -a -m 'release 3.xx'
+git tag -a -m 'version 3.xx'
+----
+
+== Release
+
+You will need a CPAN PAUSE account with permissions to upload/release.
+So, assuming you have already run the steps above to bump the version:
+
+[source,indent=0,bash]
+----
+cpanm CPAN::Uploader
+cat > ~/.pause
+user MYPAUSEUSERNAME
+password letmein
+chmod 600 ~/.pause
+----
+
+and then:
+
+[source,indent=0,bash]
+----
+./Build dist
+cpan-upload SNMP-Info-3.45.tar.gz
+----
+
