@@ -64,6 +64,8 @@ and then:
 [source,indent=0,bash]
 ----
 ./Build dist
-cpan-upload SNMP-Info-3.45.tar.gz
+cpan-upload SNMP-Info-3.xx.tar.gz
+git push
+./Build distclean && rm SNMP-Info-3.xx.tar.gz
 ----
 
