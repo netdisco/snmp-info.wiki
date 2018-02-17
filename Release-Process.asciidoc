@@ -35,9 +35,7 @@ First we bump the release version and tag the master branch with that version:
 
 [source,indent=0,bash]
 ----
-cd contrib/utils/
-./push_ver 3.xx
-cd ../../
+./contrib/utils/push_ver 3.xx
 perl Build.PL
 rm MANIFEST && ./Build manifest
 ./Build distmeta
