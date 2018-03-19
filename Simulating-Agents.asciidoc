@@ -77,7 +77,7 @@ The following command will stitch together multi-line STRINGs (run this first):
 
 [source,shell,indent=0]
 ----
-perl -0777 -pe 's/\n(?!\.1\.)//g' {filename}
+perl -0777 -pe 's/\n+(?!\.1\.)//g' {filename}
 ----
 
 The following command will fix unquoted STRINGs (run this second):
