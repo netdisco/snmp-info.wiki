@@ -20,7 +20,7 @@ Note that any time you push code to the repo master branch, https://travis-ci.or
 
 == Test
 
-Check that the thing compiles and there are no ugly errors. These steps are also run by Travis CI on any push to the master branch:
+Check that the thing compiles and there are no ugly errors. These steps are also run by Travis CI on any push and pull request to the master branch:
 
 [source,indent=0,bash]
 ----
