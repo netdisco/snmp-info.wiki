@@ -16,11 +16,11 @@ toc::[]
 == Introduction
 
 The release process for SNMP::Info involves tagging and building the distribution, then pushing to CPAN.
-Note that any time you push code to the repo master branch, https://travis-ci.org/netdisco/snmp-info[Travis CI] will automatically build and test SNMP::Info and report to IRC if there is a problem.
+Note that any time you push code to the repo master branch or create a pull request, https://travis-ci.org/netdisco/snmp-info[Travis CI] will automatically build and test SNMP::Info and report to IRC if there is a problem.
 
 == Test
 
-Check that the thing compiles and there are no ugly errors. These steps are also run by Travis CI on any push and pull request to the master branch:
+Check that the thing compiles and there are no ugly errors. These steps are also run by Travis CI on any push to the master branch and all pull request :
 
 [source,indent=0,bash]
 ----
