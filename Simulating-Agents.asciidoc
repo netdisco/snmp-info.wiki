@@ -19,11 +19,49 @@ Sometimes we need to develop features without direct access to the relevant
 hardware. This page documents a method for simulating an SNMP agent from an
 alien device on your own computer.
 
-== Get an snmpwalk
+== Get snmp datadump
 
-We need to have an snmpwalk from the alien device. Obviously it may contain
+We need to have the snmp data from the alien device. Obviously it may contain
 sensitive information so be sure to alert the user that they are sharing this
 and you should take care of the files.
+
+the snmpsim/snmprec version is preferred since it doesn't need data mangling,
+it does require a few more packages to be installed & anonymizing data can be
+a challenge. the data quality however is a lot better.
+
+=== snmpsim / snmprec version
+
+the complete info is provided in step #3, so do read that. here is a short version to get you started.
+
+install python prerequisites:
+(since step 3 already provides macos instructions i will use an opensuse example here)
+
+[source,shell,indent=0]
+----
+sudo zypper in python3-pip python3-virtualenv
+----
+
+install snmpsim:
+
+[source,shell,indent=0]
+----
+mkdir python-env
+cd python-env
+virtualenv snmpsim
+source snmpsim/bin/activate
+pip install snmpsim
+----
+
+dump snmp data:
+
+[source,shell,indent=0]
+----
+snmprec.py --agent-udpv4-endpoint={device} --start-object=1.0 --output-file={device}.snmprec --protocol-version=2c --community={community}
+----
+
+this should dump all snmp data that's available on the device. keep in mind this might take a while.
+
+=== snmpwalk version
 
 The following command will deliver a file (probably a few megabytes in size):
 
