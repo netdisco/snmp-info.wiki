@@ -220,7 +220,7 @@ This will run only the Neighbor stage of discovery:
 
 [source,shell,indent=0]
 ----
-~netdisco/bin/netdisco-do discover::neighbors -d 172.0.0.2 -DI
+~/bin/netdisco-do discover::neighbors -d 172.0.0.2 -DI
 ----
 
 You can see all the stages available by
