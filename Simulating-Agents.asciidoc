@@ -36,6 +36,8 @@ the complete info is provided in step #3, so do read that. here is a short versi
 install python prerequisites:
 (since step 3 already provides macos instructions i will use an opensuse example here)
 
+install prerequisites on opensuse:
+
 [source,shell,indent=0]
 ----
 sudo zypper in python3-pip python3-virtualenv
