@@ -21,13 +21,35 @@ alien device on your own computer.
 
 == Get snmp datadump
 
-We need to have the snmp data from the alien device. Obviously it may contain
-sensitive information so be sure to alert the user that they are sharing this
-and you should take care of the files.
+We need to have the snmp data from the alien device. 
 
 the snmpsim/snmprec version is preferred since it doesn't need data mangling,
 it does require a few more packages to be installed & anonymizing data can be
 a challenge. the data quality however is a lot better.
+
+=== :exclamation: privacy and sensitive data warning :exclamation:
+
+providing this data in a public fashion could be an issue for you. first of, the
+less data has been obfuscated the easier it is for us the help.
+
+there are options to get the data to the devs directly, we will not share it
+in any way.
+
+==== private git repository
+
+github allows free https://help.github.com/en/github/administering-a-repository/setting-repository-visibility#making-a-repository-private[private repos]. you can upload your data there and give
+one of our devs access.
+
+==== irc #netdisco@freenode
+
+if you don't want to create a private repo you can provide us with a download link
+on irc. most of us are on there using bouncers, so your link will not get lost. you
+can use the https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco[web client]
+if you don't want to install a full irc client.
+
+==== email
+
+as a last resort email the data to the devs is also an option.
 
 === snmpsim / snmprec version
 
