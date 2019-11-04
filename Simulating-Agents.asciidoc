@@ -27,20 +27,23 @@ the snmpsim/snmprec version is preferred since it doesn't need data mangling,
 it does require a few more packages to be installed & anonymizing data can be
 a challenge. the data quality however is a lot better.
 
-=== :exclamation: privacy and sensitive data warning :exclamation:
+=== ⚠️ privacy and sensitive data warning ⚠️
 
 providing this data in a public fashion could be an issue for you. first of, the
 less data has been obfuscated the easier it is for us the help.
 
-there are options to get the data to the devs directly, we will not share it
-in any way.
+=== :bangbang: we will not share your data in any way! :bangbang:
+
+unless you allow us to do so explicitly.
+
+=== options to get the data to the devs directly.
 
 ==== private git repository
 
 github allows free https://help.github.com/en/github/administering-a-repository/setting-repository-visibility#making-a-repository-private[private repos]. you can upload your data there and give
 one of our devs access.
 
-==== irc #netdisco@freenode
+==== irc: #netdisco@freenode
 
 if you don't want to create a private repo you can provide us with a download link
 on irc. most of us are on there using bouncers, so your link will not get lost. you
@@ -49,14 +52,18 @@ if you don't want to install a full irc client.
 
 ==== email
 
-as a last resort email the data to the devs is also an option.
+as a last resort emailing the data to the devs is also an option.
+
+== snmp data dump options
+
+the snmpsim/snmprec version is preferred.
 
 === snmpsim / snmprec version
 
-the complete info is provided in step #3, so do read that. here is a short version to get you started.
+the complete info is provided in step #4, so do read that. here is a short version to get you started.
 
 install python prerequisites:
-(since step 3 already provides macos instructions i will use an opensuse example here)
+(since step 4 already provides macos instructions i will use an opensuse example here)
 
 install prerequisites on opensuse:
 
