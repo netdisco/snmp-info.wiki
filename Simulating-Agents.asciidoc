@@ -43,11 +43,11 @@ unless you allow us to do so explicitly.
 github allows free https://help.github.com/en/github/administering-a-repository/setting-repository-visibility#making-a-repository-private[private repos]. you can upload your data there and give
 one of our devs access.
 
-==== irc: #netdisco@freenode
+==== irc: #netdisco@libera
 
 if you don't want to create a private repo you can provide us with a download link
 on irc. most of us are on there using bouncers, so your link will not get lost. you
-can use the https://webchat.freenode.net/?randomnick=1&prompt=1&channels=%23netdisco[web client]
+can use the https://kiwiirc.com/nextclient/irc.libera.chat/netdisco[web client]
 if you don't want to install a full irc client.
 
 ==== email
