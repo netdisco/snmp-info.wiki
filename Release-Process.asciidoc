@@ -20,7 +20,7 @@ Note that any time you push code to the repo master branch or create a pull requ
 
 == Test
 
-Check that the thing compiles and there are no ugly errors. These steps are also run by Travis CI on any push to the master branch and all pull request :
+Check that the thing compiles and there are no ugly errors. These steps are also run by GitHub Actions on any push to the master branch and all pull request :
 
 [source,indent=0,bash]
 ----
