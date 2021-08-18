@@ -15,8 +15,8 @@ toc::[]
 
 == Introduction
 
-The release process for SNMP::Info involves tagging and building the distribution, then pushing to CPAN.
-Note that any time you push code to the repo master branch GitHub Actions will automatically build and test SNMP::Info and report to IRC if there is a problem.
+The release process for SNMP::Info involves tagging and building the distribution, then to GitHub.
+Note that any time you push code to the repo master branch GitHub Actions will automatically build and test SNMP::Info and report to IRC if there is a problem. When you push a tag, GitHub Actions will package and release the code to CPAN.
 
 == Test
 
@@ -33,39 +33,20 @@ PERL_MM_USE_DEFAULT=1 ./Build installdeps --cpan_client 'cpanm --quiet --notest'
 
 First we bump the release version and tag the master branch with that version:
 
+NOTE: Note the `push_ver` script which is special to SNMP::Info
+
 [source,indent=0,bash]
 ----
 ./Build distclean
 ./contrib/util/push_ver 3.xx
+
 perl Build.PL
 rm MANIFEST && ./Build manifest
 ./Build distmeta
+
 git commit -a -m 'release 3.xx'
 git tag -a -m 'version 3.xx' 3.xx
-----
 
-== Release
-
-You will need a CPAN PAUSE account with permissions to upload/release.
-So, assuming you have already run the steps above to bump the version:
-
-[source,indent=0,bash]
-----
-cpanm CPAN::Uploader
-cat > ~/.pause
-user MYPAUSEUSERNAME
-password letmein
-^D
-chmod 600 ~/.pause
-----
-
-and then:
-
-[source,indent=0,bash]
-----
-./Build dist
-cpan-upload SNMP-Info-3.xx.tar.gz
 git push
-./Build distclean && rm SNMP-Info-3.xx.tar.gz
+./Build distclean
 ----
-
