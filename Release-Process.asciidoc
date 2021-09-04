@@ -38,7 +38,7 @@ NOTE: This example uses version X.XX so replace that (e.g. 3.77)
 
 [source,indent=0,bash]
 ----
-./contrib/util/push_ver 3.xx
+./contrib/util/push_ver X.XX
 perl ./Build.PL
 rm MANIFEST && ./Build manifest
 ./Build distmeta
