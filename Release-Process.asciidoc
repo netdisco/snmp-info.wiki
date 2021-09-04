@@ -15,8 +15,9 @@ toc::[]
 
 == Introduction
 
-The release process for SNMP::Info involves tagging and building the distribution, then to GitHub.
-Note that any time you push code to the repo master branch GitHub Actions will automatically build and test SNMP::Info and report to IRC if there is a problem. When you push a tag, GitHub Actions will package and release the code to CPAN.
+The release process for SNMP::Info involves tagging and building the distribution, then push to GitHub.
+
+Any time you push code to the repo master branch, GitHub Actions will automatically build and test SNMP::Info and report to IRC if there is a problem. When you push a tag, GitHub Actions will package and release the code to CPAN.
 
 == Test
 
@@ -31,22 +32,17 @@ PERL_MM_USE_DEFAULT=1 ./Build installdeps --cpan_client 'cpanm --quiet --notest'
 
 == Tag Release
 
-First we bump the release version and tag the master branch with that version:
-
 NOTE: Note the `push_ver` script which is special to SNMP::Info
+NOTE: This example uses version X.XX so replace that (e.g. 3.77)
 
 [source,indent=0,bash]
 ----
-./Build distclean
 ./contrib/util/push_ver 3.xx
-
-perl Build.PL
+perl ./Build.PL
 rm MANIFEST && ./Build manifest
 ./Build distmeta
-
-git commit -a -m 'release 3.xx'
-git tag -a -m 'version 3.xx' 3.xx
-
-git push
 ./Build distclean
+git commit -a -m 'release X.XX'
+git tag -a -m 'version X.XX' X.XX
+git push
 ----
