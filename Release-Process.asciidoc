@@ -15,8 +15,6 @@ toc::[]
 
 == Introduction
 
-The release process for SNMP::Info involves tagging and building the distribution, then push to GitHub.
-
 Any time you push code to the repo master branch, GitHub Actions will automatically build and test SNMP::Info and report to IRC if there is a problem. When you push a tag, GitHub Actions will package and release the code to CPAN.
 
 == Test
