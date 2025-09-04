@@ -32,16 +32,16 @@ PERL_MM_USE_DEFAULT=1 ./Build installdeps --cpan_client 'cpanm --quiet --notest'
 
 NOTE: Note the `push_ver` script which is special to SNMP::Info
 
-NOTE: This example uses version X.XX so replace that (e.g. 3.77)
+NOTE: This example uses version X.XXXXXX so replace that (e.g. 3.973000)
 
 [source,indent=0,bash]
 ----
-./contrib/util/push_ver X.XX
+./contrib/util/push_ver X.XXXXXX
 perl ./Build.PL
 rm MANIFEST && ./Build manifest
 ./Build distmeta
 ./Build distclean
-git commit -a -m 'release X.XX'
-git tag -a -m 'version X.XX' X.XX
+git commit -a -m 'release X.XXXXXX'
+git tag -a -m 'version X.XXXXXX' X.XXXXXX
 git push
 ----
